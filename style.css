@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap');
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Montserrat,sans-serif}
+body{background:#152016;color:#302a22;overflow-x:hidden}
+.scene{min-height:100svh;position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 20%,rgba(214,190,130,.16),transparent 32%),linear-gradient(145deg,#354332,#111811)}
+.scene:before{content:"";position:absolute;inset:0;opacity:.18;background-image:radial-gradient(#d8c89f .7px,transparent .7px);background-size:9px 9px}
+.intro{position:relative;z-index:2;text-align:center;color:#f8f0df;padding:30px 18px;transition:opacity .8s,transform .8s}
+.eyebrow,.small{letter-spacing:.27em;font-size:9px;margin:0 0 18px}
+.intro h1{font:500 clamp(58px,17vw,104px)/.72 'Cormorant Garamond',serif;margin:0}
+.intro h1 span{color:#d1b676;font-style:italic}
+.date{margin:24px 0 0;letter-spacing:.18em;font-size:11px;color:#d8c79b}
+.hint{margin:25px 0 0;font-size:10px;letter-spacing:.18em;opacity:.7;text-transform:uppercase}
+.envelope-wrap{width:min(78vw,360px);height:235px;margin:38px auto 0;cursor:pointer;perspective:900px}
+.envelope{width:100%;height:100%;position:relative;transform-style:preserve-3d;filter:drop-shadow(0 25px 28px rgba(0,0,0,.35))}
+.envelope:before{content:"";position:absolute;inset:0;background:#e9ddc5;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(75,55,30,.13)}
+.flap{position:absolute;z-index:3;left:0;top:0;width:100%;height:62%;background:#dccbaa;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.paper{position:absolute;z-index:2;left:9%;top:9%;width:82%;height:82%;background:#f7f0df;display:grid;place-items:center;transform:translateY(12px);transition:transform 1s cubic-bezier(.2,.8,.2,1) .2s;box-shadow:0 5px 15px rgba(0,0,0,.1)}
+.paper span{font:italic 26px 'Cormorant Garamond',serif;color:#635642}
+.seal{position:absolute;z-index:5;left:50%;top:55%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#c76560,#8d292b);color:#f6d9c8;font:600 12px Montserrat;border:3px solid rgba(255,255,255,.16);box-shadow:0 6px 14px rgba(0,0,0,.25);transition:.5s}
+.open .flap{transform:rotateX(175deg)}
+.open .paper{transform:translateY(-105px)}
+.open .seal{transform:translate(-50%,-50%) scale(1.35) rotate(12deg);opacity:0}
+.hide{opacity:0!important;transform:translateY(-30px) scale(.98)!important;pointer-events:none}
+.invitation{position:absolute;inset:0;z-index:10;overflow-y:auto;padding:25px 16px 45px;opacity:0;transform:translateY(40px);pointer-events:none;transition:.9s;background:radial-gradient(circle at 50% 0,rgba(255,255,255,.75),transparent 38%),#dfe4d6}
+.invitation.show{opacity:1;transform:none;pointer-events:auto}
+.card{width:min(100%,450px);min-height:calc(100svh - 70px);margin:auto;padding:48px 27px;text-align:center;background:linear-gradient(rgba(248,241,224,.96),rgba(248,241,224,.98));box-shadow:0 25px 60px rgba(34,42,32,.18);border:1px solid rgba(90,70,40,.16);position:relative}
+.card:before,.card:after{content:"❦";position:absolute;color:#b79a60;font-size:22px}
+.card:before{left:18px;top:17px}.card:after{right:18px;bottom:17px}
+.card h2{font:500 52px/.72 'Cormorant Garamond',serif;margin:0 0 17px}
+.card h2 em{color:#435342;font-size:1.05em}
+.ornament{color:#b79a60;font-size:27px;margin:10px 0 18px}
+.invite-text,.closing{font:italic 17px/1.4 'Cormorant Garamond',serif;color:#655e51}
+.details{border-top:1px solid rgba(70,60,45,.18);border-bottom:1px solid rgba(70,60,45,.18);padding:19px 0;margin:26px 0;display:grid;gap:17px}
+.details div{display:grid;gap:5px}.details b{font-size:9px;letter-spacing:.2em;color:#8d774b}.details span{font:500 19px 'Cormorant Garamond',serif}
+.buttons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:25px}
+.buttons a{color:#f7f0df;background:#435342;text-decoration:none;padding:13px 17px;border-radius:999px;font-size:9px;letter-spacing:.14em}
+.music{position:fixed;z-index:30;right:17px;top:17px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(50,45,35,.2);background:rgba(248,241,224,.85);color:#435342;font-size:20px}
+@media(max-width:380px){.envelope-wrap{height:210px}.card{padding:42px 22px}.card h2{font-size:46px}}
